@@ -24,38 +24,13 @@ TgProxy собран из [tgproxy](https://github.com/ReaIRyanGosling/tgproxy)
 Пункты 6–14 — оригинальные (Game Filter, IPSet, обновления, Diagnostics,
 Tests). Запуск: `service.bat` → выбор цифры.
 
-## Скачивание / сборка
-
-Готовый архив — в [релизах](../../releases). Сборка из исходников:
-
-```
-python build.py            # out\zapret-tgproxy\ + zip
-python build.py --no-zip   # только папка
-```
-
-build.py: скачивает официальный релиз zapret (версия — `ZAPRET_VERSION`),
-патчит `service.bat` (патч — в коде, с защитой: если апстрим изменил
-меню — сборка падает с ошибкой, а не делает молча мусор), добавляет
-`tgproxy.exe` / `tgproxyctl.exe` (из локальной сборки tgproxy, путь —
-`TGPROXY_DIST`), включает портативный режим, упаковывает zip.
-
-## Компоненты
-
-| | zapret | TgProxy |
-|---|---|---|
-| Что обходит | Discord, YouTube, сайты по hostlist | Telegram Desktop |
-| Принцип | подмена/дробление пакетов (WinDivert) | MTProto-туннель через Cloudflare |
-| Права | админ (служба) | не нужны (per-user процесс) |
-| Автозапуск | служба Windows | HKCU\...\Run |
-
-Сбой одного компонента не влияет на другой.
 
 ## Важное
 
 - Распаковывать в путь **без кириллицы** (как и оригинальный zapret)
-- Порт TgProxy — 1443; если занят другим прокси, смени `port` в
-  `tgproxy\TgProxy_data\config.json` и выполни `tgproxyctl restart`
-- Стратегии zapret со временем «устают» — подбирай через Run Tests (14)
+- Порт TgProxy — 1443; если занят другим прокси, смените `port` в
+  `tgproxy\TgProxy_data\config.json` и выполните `tgproxyctl restart`
+
 
 ## Лицензии
 
