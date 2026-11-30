@@ -14,11 +14,11 @@ TgProxy собран из [tgproxy](https://github.com/ReaIRyanGosling/tgproxy)
 
 ```
 :: SERVICE
-   1. Install Service          zapret как служба (админ), выбор стратегии
+   1. Install Service          zapret как служба, выбор стратегии
    2. Remove Services
-   3. Install TgProxy          без админа: автозапуск + старт + tg://ссылка
+   3. Install TgProxy          автозапуск + старт + tg://ссылка
    4. Remove TgProxy
-   5. Check Status             статус zapret И статус TgProxy отдельно
+   5. Check Status             статус zapret и TgProxy отдельно
 ```
 
 Пункты 6–14 — оригинальные (Game Filter, IPSet, обновления, Diagnostics,
